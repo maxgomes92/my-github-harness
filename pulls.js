@@ -254,23 +254,42 @@ const REVIEW_STATUS = {
   COMMENTED: { text: 'Commented', color: '#8c959f' },
 };
 
+// Shared by the approve button and the "Approved ✓" badge, so an approval
+// looks the same whether it was just clicked or came from an earlier review.
+const BUTTON_STYLE = {
+  marginLeft: '8px',
+  padding: '0 8px',
+  height: '20px',
+  border: '1px solid rgba(31, 35, 40, 0.15)',
+  borderRadius: '6px',
+  fontSize: '11px',
+  fontWeight: '600',
+  lineHeight: '18px',
+  verticalAlign: 'middle',
+};
+
 function createStatus(review) {
   const { text, color } = REVIEW_STATUS[review.state] || { text: review.state, color: '#8c959f' };
   const badge = document.createElement('span');
   badge.textContent = text;
   badge.title = 'Your latest review';
-  Object.assign(badge.style, {
-    marginLeft: '8px',
-    padding: '0 7px',
-    border: `1px solid ${color}`,
-    borderRadius: '2em',
-    color,
-    fontSize: '11px',
-    fontWeight: '600',
-    lineHeight: '18px',
-    verticalAlign: 'middle',
-    whiteSpace: 'nowrap',
-  });
+  Object.assign(
+    badge.style,
+    review.state === 'APPROVED'
+      ? { ...BUTTON_STYLE, display: 'inline-block', boxSizing: 'border-box', color, whiteSpace: 'nowrap' }
+      : {
+          marginLeft: '8px',
+          padding: '0 7px',
+          border: `1px solid ${color}`,
+          borderRadius: '2em',
+          color,
+          fontSize: '11px',
+          fontWeight: '600',
+          lineHeight: '18px',
+          verticalAlign: 'middle',
+          whiteSpace: 'nowrap',
+        },
+  );
   return badge;
 }
 
@@ -292,17 +311,7 @@ function createButton(repo, number, label) {
   btn.type = 'button';
   btn.dataset.label = label;
   btn.setAttribute(APPROVE_ATTR, key);
-  Object.assign(btn.style, {
-    marginLeft: '8px',
-    padding: '0 8px',
-    height: '20px',
-    border: '1px solid rgba(31, 35, 40, 0.15)',
-    borderRadius: '6px',
-    fontSize: '11px',
-    fontWeight: '600',
-    lineHeight: '18px',
-    verticalAlign: 'middle',
-  });
+  Object.assign(btn.style, BUTTON_STYLE);
   renderButton(btn, approveState.get(key));
 
   btn.addEventListener('click', async (e) => {
