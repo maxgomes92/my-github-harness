@@ -13,6 +13,7 @@ A personal Chrome extension of GitHub enhancements. Its main feature bulk-marks 
 - Optional visual features (toggle in the popup):
   - **Highlight stacked PRs** — on a repo's Pull requests list, PRs in the same stack (one PR targeting another's branch) get a shared color. With the [GitHub CLI host](#one-click-approval) installed, branches for all open PRs come from a single `gh pr list` call, so colors appear almost instantly and stay consistent across pages; without it, each PR page is fetched instead
 - **APPROVE / REAPPROVE** — on a repo's Pull requests list, one-click approval for bot PRs, PRs assigned to you, and PRs that changed since you reviewed them, using the GitHub CLI (see [One-click approval](#one-click-approval))
+- **Copy branch** — on a PR page, the sticky header shown once you scroll down gets a branch icon button next to "Copy link" that copies the PR's head branch name
 - After marking, reloads the diff with `?show-viewed-files=false&w=1` so viewed files are hidden and whitespace changes ignored
 
 ## Usage
