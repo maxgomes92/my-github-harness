@@ -507,7 +507,8 @@ function prPage() {
 // Head branch from the full PR header, which stays mounted while scrolled;
 // otherwise from the PR page itself.
 async function headBranch(pr) {
-  const link = document.querySelector('[class*="branchWithButton"] a[class*="branchName"]');
+  // The header lists the base branch first, so scope to the head group.
+  const link = document.querySelector('[class*="headBranchGroup"] a[class*="branchName"]');
   if (link?.textContent.trim()) return link.textContent.trim();
   return (await fetchBranches(pr.repo, pr.number))?.head || null;
 }
